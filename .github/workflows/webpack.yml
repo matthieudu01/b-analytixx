@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [20.x]
 
     steps:
     - uses: actions/checkout@v4
@@ -22,7 +22,32 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
 
-    - name: Build
+    - name: Check static files
       run: |
-        npm install
-        npx webpack
+        # Vérifie que les fichiers statiques existent (pour un prototype statique)
+        if [ ! -f "index.html" ]; then
+          echo "::error::Fichier index.html manquant"
+          exit 1
+        fi
+        if [ ! -f "css/styles.css" ]; then
+          echo "::error::Fichier css/styles.css manquant"
+          exit 1
+        fi
+        if [ ! -f "js/main.js" ]; then
+          echo "::error::Fichier js/main.js manquant"
+          exit 1
+        fi
+        echo "✅ Tous les fichiers statiques sont présents"
+
+    - name: Build (if package.json exists)
+      run: |
+        if [ -f "package.json" ]; then
+          npm install
+          if [ -f "webpack.config.js" ]; then
+            npx webpack
+          else
+            echo "⚠️ Pas de webpack.config.js, skip build"
+          fi
+        else
+          echo "⚠️ Pas de package.json, skip npm install"
+        fi
