@@ -1,19 +1,36 @@
-# b-analytixx — Site web prototype
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-Prototype statique initial du site web pour le projet b-analytixx (V2 Minimaliste).
+## Getting Started
 
-Contenu ajouté:
-- index.html : page d'accueil statique avec résumé de la vision et sections principales
-- css/styles.css : styles sombres néon (glassmorphism + composants)
-- js/main.js : interactions légères (bouton micro demo, chart demo, swipe demo)
+First, run the development server:
 
-Comment lancer:
-- Ce prototype est un site statique. Ouvrez `index.html` dans un navigateur (ou servez-le via `npx serve` ou `python -m http.server`).
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-Prochaines étapes recommandées:
-1. Scaffolding Next.js + Tailwind pour transformer ce prototype en application réactive et routée.
-2. Intégration de composants (UI Kit) : boutons, cartes, chart (ex: Chart.js ou D3 pour graphiques avancés).
-3. Backend minimal (FastAPI / NestJS) pour stocker les paris et la bankroll.
-4. Mise en place d'une branche `web/init` si vous préférez un travail hors de la branche par défaut.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-Si vous voulez que je pousse ces fichiers dans une branche dédiée (ex: `web/init`) au lieu de la branche par défaut, dites-le et je le ferai.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
